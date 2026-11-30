@@ -8,6 +8,10 @@ SenFinder-Primate predicts whether a bulk RNA-seq sample has a gene expression p
 
 **Citation**: Hannim Jung, et al., Transcriptomic signatures distinguish replicatively senescent fibroblasts across primate species. In preparation.
 
+## License
+
+SenFinder-Primate is licensed under the [GNU Affero General Public License, version 3 or later](LICENSE).
+
 ## Requirements
 
 Python 3.9 or later. The model files are included in this repository, and no extra Python packages are required.
