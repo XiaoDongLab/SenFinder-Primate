@@ -1,0 +1,13 @@
+{
+  "model": "SenFinder-Primate",
+  "version": "2.0.0-research-candidate.2",
+  "panel_genes": 18,
+  "reference_genes": 9610,
+  "required_genes": 9612,
+  "predictor": "logistic elastic net",
+  "decision_threshold": 0.5,
+  "intercept": -0.554417194941348,
+  "input_assay": "bulk RNA-seq RSEM expected_count",
+  "internal_identifier": "human Entrez Gene ID",
+  "reference_pseudocount": 0
+}
