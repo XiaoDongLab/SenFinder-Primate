@@ -25,7 +25,7 @@ The script reads the `gene_id` and `expected_count` columns. Here are the first 
 | NAT1 | 0.0 |
 | AAMP | 26.5 |
 
-Give the script the full RSEM file, including its header. It needs 9,612 gene IDs to normalize the sample and calculate the score. Use the original expected counts, including decimal values and measured zeros. Leave the gene IDs as RSEM reports them.
+Give the script the full RSEM file, including its header. Use the original expected counts, including decimal values and measured zeros. Leave the gene IDs as RSEM reports them.
 
 ### 2. Run SenFinder-Primate
 
