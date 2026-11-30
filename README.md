@@ -6,6 +6,8 @@ SenFinder-Primate predicts whether a bulk RNA-seq sample has a gene expression p
 
 **Updated date**: 2026.11.29
 
+**Citation**: Hannim Jung, et al., Transcriptomic signatures distinguish replicatively senescent fibroblasts across primate species. In preparation.
+
 ## Requirements
 
 Python 3.9 or later. The model files are included in this repository, and no extra Python packages are required.
@@ -70,3 +72,7 @@ For human samples, use the primary GRCh38.p14 FASTA and corresponding primary GT
 ## About the model
 
 SenFinder-Primate uses an 18-gene elastic-net model trained on 114 archived human libraries and 22 libraries from early-passage and senescent fibroblasts across seven primate species. This release is for research use. The script reproduced the frozen calls for 136 training libraries and 48 unlabeled libraries. Performance on independently labeled samples remains to be assessed for this frozen model.
+
+## Release notes
+
+**2026.11.29**: release version 1.0.0.
