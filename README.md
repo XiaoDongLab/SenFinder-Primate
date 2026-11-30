@@ -1,29 +1,55 @@
 # SenFinder-Primate
 
-SenFinder-Primate scores cellular senescence from bulk RNA-seq gene-level expected counts. This research release (`2.0.0-research-candidate.2`) uses a frozen logistic elastic-net model with 18 predictors. It was developed using 114 archived human libraries and 22 early-passage or senescent fibroblast libraries from seven primate species.
+SenFinder-Primate predicts whether a bulk RNA-seq sample has a gene expression profile associated with cellular senescence. It takes one RSEM gene-level results file and returns a score and a `Yes` or `No` call. The model supports the seven primate references listed below.
 
-## Quick start
+**Version** `2.0.0-research-candidate.2`
 
-Clone or download this repository. From its root, run the synthetic example with Python 3.9 or later. The script uses only the Python standard library.
+## Requirements
+
+Python 3.9 or later. The model files are included in this repository, and no extra Python packages are required.
+
+## Usage
+
+### 1. Prepare your input
+
+Use the `*.genes.results` file from RSEM for one bulk RNA-seq sample. Quantify the sample with the matching genome assembly and transcript annotation in the [reference table](#supported-species-and-reference-versions).
+
+The script reads the `gene_id` and `expected_count` columns. Here are the first few rows of the [marmoset example](examples/example.genes.results).
+
+| gene_id | expected_count |
+| --- | ---: |
+| NAT1 | 0.0 |
+| AAMP | 26.5 |
+
+Give the script the full RSEM file, including its header. It needs 9,612 gene IDs to normalize the sample and calculate the score. Use the original expected counts, including decimal values and measured zeros. Leave the gene IDs as RSEM reports them.
+
+### 2. Run SenFinder-Primate
+
+Clone the repository and try the included synthetic sample.
 
 ```sh
+git clone https://github.com/XiaoDongLab/SenFinder-Primate.git
+cd SenFinder-Primate
 python3 senfinder_primate.py --species Ma --input examples/example.genes.results
 ```
 
-The expected TSV output is in [examples/expected.tsv](examples/expected.tsv). To score your own sample, replace the input path and set `--species` to the code for the reference used for quantification. Redirect standard output to a file if desired.
+To score your own file, replace `Ma` with the code for your sample's reference and replace the example path with your RSEM output. The following command scores a human sample and saves the result as a TSV.
 
-## Input and output
+```sh
+python3 senfinder_primate.py --species Hu --input my_sample.genes.results > my_sample.prediction.tsv
+```
 
-Provide one RSEM gene-level TSV (`*.genes.results`) per run. The script reads the `gene_id` and `expected_count` columns. Use the gene identifiers emitted by the matching RSEM reference and the original expected counts, including measured zeros. The model requires 9,612 gene IDs, covering 9,610 normalization genes and the 18 predictors. Additional rows and columns are allowed. Missing required IDs, duplicate IDs, negative or nonfinite counts, and invalid normalization factors cause an error. Use gene-level expected counts in their original units.
+### 3. Read the result
 
-Output is a TSV header and one result row.
+The script returns one row per run. The marmoset example gives the result below.
 
-| Column | Meaning |
-| --- | --- |
-| `sample_id` | Input filename, including its extension |
-| `species` | Species code used to look up reference gene IDs |
-| `senescence_score` | Uncalibrated model score between 0 and 1 |
-| `senescence_call` | `Yes` when the score is at least 0.50, otherwise `No` |
+| sample_id | species | senescence_score | senescence_call |
+| --- | --- | ---: | --- |
+| example.genes.results | Ma | 0.9402293859954338 | Yes |
+
+The sample ID comes from the input filename. A score of **0.50 or higher** gives `Yes`, meaning the model predicts senescence. A lower score gives `No`. The score is an uncalibrated model output on a 0–1 scale.
+
+If the script reports missing gene IDs, check the species code and the genome assembly and annotation used for quantification. Use the complete RSEM results file and keep missing IDs distinct from measured zeros.
 
 ## Supported species and reference versions
 
@@ -37,10 +63,8 @@ Output is a TSV header and one result row.
 | `Rh` | Rhesus macaque (*Macaca mulatta*) | T2T-MMU8v2.0 · `GCF_049350105.2` | `GCF_049350105.2-RS_2025_08` |
 | `Ma` | Common marmoset (*Callithrix jacchus*) | calJac240_pri · `GCF_049354715.1` | `GCF_049354715.1-RS_2025_12` |
 
-These assembly and annotation combinations were used to build the references for quantification. The human RSEM reference used the primary assembly FASTA and corresponding primary GTF. The species code selects the native gene IDs in the [frozen mapping](model/required-gene-map.tsv). Check the assembly and annotation against your quantification records. The script can check required IDs in the TSV, while reference provenance comes from those records.
+For human samples, use the primary GRCh38.p14 FASTA and corresponding primary GTF. The script checks that the required gene IDs are present. Use your RSEM reference records to confirm the assembly and annotation versions.
 
-## Scoring and evaluation
+## About the model
 
-Each library is normalized separately against the frozen training reference using a median-ratio size factor. The script applies log1p to the normalized predictor counts, centers and scales them using the frozen parameters, and transforms the elastic-net linear predictor to a 0–1 score. All supported species use the same parameters and cutoff. The frozen assets and their checksums are in [model/](model/).
-
-The release script reproduced all 184 historical calls from the frozen model, covering 136 training libraries and 48 additional unlabeled libraries. The largest absolute score difference was below 1e-11. Performance on independently labeled samples remains to be assessed for this frozen model. The score is intended for research on cellular senescence.
+SenFinder-Primate uses an 18-gene elastic-net model trained on 114 archived human libraries and 22 libraries from early-passage and senescent fibroblasts across seven primate species. This release is for research use. The script reproduced the frozen calls for 136 training libraries and 48 unlabeled libraries. Performance on independently labeled samples remains to be assessed for this frozen model.
