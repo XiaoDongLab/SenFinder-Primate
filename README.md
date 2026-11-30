@@ -2,7 +2,9 @@
 
 SenFinder-Primate predicts whether a bulk RNA-seq sample has a gene expression profile associated with cellular senescence. It takes one RSEM gene-level results file and returns a score and a `Yes` or `No` call. The model supports the seven primate references listed below.
 
-**Version** `2.0.0-research-candidate.2`
+**Version** `1.0.0`
+
+**Updated date**: 2026.11.29
 
 ## Requirements
 
